@@ -21,17 +21,16 @@ A lightweight, responsive, and bilingual (Bangla & English) e-commerce admin das
 # 📁 Project Structure
 
 class3_Task2/
+├── index.html # Dashboard layout, views, and new-order modal
 ├── css/
-│ ├── variables.css # Design tokens, color themes (light/dark), and typography
-│ ├── layouts.css # App shell, responsive sidebar, topbar, and grid layouts
-│ └── components.css # Reusable UI components (cards, tables, charts, modals, drawer)
+│ ├── variables.css # Light/Dark theme tokens, typography, and base styles
+│ ├── layout.css # Sidebar, topbar, responsive breakpoints, and page shell
+│ └── components.css # Stats cards, chart, tables, badges, forms, and modals
 ├── js/
-│ ├── data.js # State management, localStorage persistence, and demo seed data
-│ ├── i18n.js # Bangla (bn) and English (en) localization dictionary
-│ ├── whatsapp.js # WhatsApp message parser and quick-reply link generator
-│ ├── render.js # Dynamic DOM rendering for views, charts, tables, and drawers
-│ └── app.js # Event listeners, routing, modal controls, and app initialization
-├── index.html # Main single-page dashboard layout and SVG icon sprite
+│ ├── data.js # Store data, default items, and localStorage state helpers
+│ ├── i18n.js # Bangla and English dictionaries and number/BDT formatters
+│ ├── render.js # DOM rendering for metrics, chart, stock, orders, and customers
+│ └── app.js # View navigation, search, filters, theme, language, and modals
 └── README.md # Project documentation
 
 # 🚀 Getting Started
