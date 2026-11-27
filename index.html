@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bonoj Admin | বুনো চুই ঝাল ড্যাশবোর্ড</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F5133'/%3E%3Cpath d='M18 40 C24 22, 42 18, 48 16 C45 28, 36 42, 20 46 Z' fill='%23F59E0B'/%3E%3Ccircle cx='22' cy='43' r='4' fill='%23FEF3C7'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layouts.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19c3-5 6-8 10-10" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path
+          d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2 .8 3.5 2.6 3.5 5.6"
+        />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+        />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+      </symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24">
+        <path
+          d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
+        />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V5M7 9l5-5 5 5M5 20h14" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12l5 5 9-10" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 4l9 16H3zM12 10v4M12 17.5v.5" />
+      </symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="12" height="16" rx="2" />
+        <path d="M9 5a3 3 0 0 1 6 0M9 11h6M9 15h4" />
+      </symbol>
+      <symbol id="i-money" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6.5 9.5v.01M17.5 14.5v.01" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <div class="scrim" id="scrim"></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div>
+          <div class="brand">
+            <div class="brand-logo">
+              <svg class="i"><use href="#i-leaf" /></svg>
+            </div>
+            <div class="brand-text">
+              <strong>BONOJ ADMIN</strong>
+              <span data-i18n="brand_sub">বুনো অর্গানিক চুই ঝাল</span>
+            </div>
+          </div>
+          <nav class="nav" id="sidebarNav">
+            <button type="button" class="nav-btn active" data-view="dashboard">
+              <svg class="i"><use href="#i-grid" /></svg
+              ><span data-i18n="nav_dashboard">ড্যাশবোর্ড</span>
+            </button>
+            <button type="button" class="nav-btn" data-view="orders">
+              <svg class="i"><use href="#i-box" /></svg
+              ><span data-i18n="nav_orders">অর্ডার</span>
+              <b class="nav-badge" id="badgeOrders"></b>
+            </button>
+            <button type="button" class="nav-btn" data-view="products">
+              <svg class="i"><use href="#i-leaf" /></svg
+              ><span data-i18n="nav_products">প্রোডাক্ট</span>
+              <b class="nav-badge red" id="badgeStock"></b>
+            </button>
+            <button type="button" class="nav-btn" data-view="customers">
+              <svg class="i"><use href="#i-users" /></svg
+              ><span data-i18n="nav_customers">কাস্টমার</span>
+            </button>
+            <button type="button" class="nav-btn" data-view="settings">
+              <svg class="i"><use href="#i-gear" /></svg
+              ><span data-i18n="nav_settings">সেটিংস</span>
+            </button>
+          </nav>
+        </div>
+        <div class="side-card">
+          <strong data-i18n="side_wa">WhatsApp অর্ডার লাইন</strong>
+          <span id="sideWa"></span>
+        </div>
+      </aside>
+
+      <div class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn menu-toggle"
+              id="menuToggle"
+              aria-label="Menu"
+            >
+              <svg class="i"><use href="#i-menu" /></svg>
+            </button>
+            <div class="search">
+              <svg class="i"><use href="#i-search" /></svg>
+              <input
+                type="search"
+                id="searchInput"
+                data-i18n-ph="search_ph"
+                placeholder="অর্ডার, কাস্টমার বা ফোন খুঁজুন"
+                autocomplete="off"
+              />
+              <kbd>/</kbd>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button
+              type="button"
+              class="icon-btn lang-btn"
+              id="langToggle"
+              aria-label="Language"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeToggle"
+              aria-label="Theme"
+            >
+              <svg class="i"><use href="#i-moon" /></svg>
+            </button>
+            <div class="notif">
+              <button
+                type="button"
+                class="icon-btn"
+                id="notifBtn"
+                aria-label="Notifications"
+              >
+                <svg class="i"><use href="#i-bell" /></svg
+                ><span class="dot" id="notifDot"></span>
+              </button>
+              <div class="notif-panel" id="notifPanel">
+                <h4 data-i18n="notif_title">নোটিফিকেশন</h4>
+                <div id="notifList"></div>
+              </div>
+            </div>
+            <div class="profile">
+              <div class="avatar" id="avatar">RH</div>
+              <div>
+                <strong id="adminName"></strong
+                ><small data-i18n="admin_role">স্টোর অ্যাডমিন</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="banner" id="banner" hidden>
+            <svg class="i"><use href="#i-alert" /></svg>
+            <span data-i18n="demo_banner"
+              >এটি ডেমো ডেটা। নিজের অর্ডার নিয়ে শুরু করতে ডেমো ডেটা মুছে
+              ফেলুন।</span
+            >
+            <button
+              type="button"
+              class="btn sm"
+              id="bannerClear"
+              data-i18n="demo_clear"
+            >
+              ডেমো ডেটা মুছুন
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="bannerHide"
+              aria-label="Close"
+              style="width: 34px; height: 34px"
+            >
+              <svg class="i"><use href="#i-x" /></svg>
+            </button>
+          </div>
+
+          <!-- DASHBOARD -->
+          <section id="view-dashboard" class="view">
+            <div class="page-head">
+              <div>
+                <h1 id="greeting"></h1>
+                <p data-i18n="dash_sub">আজকের ব্যবসার সারসংক্ষেপ</p>
+              </div>
+              <div class="head-actions">
+                <button type="button" class="btn" data-act="import-wa">
+                  <svg class="i"><use href="#i-clip" /></svg
+                  ><span data-i18n="btn_import_wa">WhatsApp থেকে অর্ডার</span>
+                </button>
+                <button type="button" class="btn primary" data-act="new-order">
+                  <svg class="i"><use href="#i-plus" /></svg
+                  ><span data-i18n="btn_new_order">নতুন অর্ডার</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="dash-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 data-i18n="chart_title">বিক্রির গ্রাফ</h2>
+                    <span class="panel-sub" data-i18n="chart_sub"
+                      >বাতিল অর্ডার বাদে</span
+                    >
+                  </div>
+                  <div class="seg" id="rangeSeg">
+                    <button
+                      type="button"
+                      data-range="7"
+                      class="active"
+                      data-i18n="range_7"
+                    >
+                      ৭ দিন
+                    </button>
+                    <button type="button" data-range="30" data-i18n="range_30">
+                      ৩০ দিন
+                    </button>
+                  </div>
+                </div>
+                <div class="chart-total" id="chartTotal"></div>
+                <div class="chart" id="salesChart"></div>
+                <div class="chart-labels" id="chartLabels"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 data-i18n="pay_title">পেমেন্ট মাধ্যম</h2>
+                    <span class="panel-sub" data-i18n="pay_sub"
+                      >অর্ডার সংখ্যা অনুযায়ী</span
+                    >
+                  </div>
+                </div>
+                <div id="payBreakdown"></div>
+              </div>
+            </div>
+
+            <div class="dash-grid even">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 data-i18n="recent_title">সাম্প্রতিক অর্ডার</h2>
+                  <button
+                    type="button"
+                    class="link-btn"
+                    data-view="orders"
+                    data-i18n="view_all"
+                  >
+                    সব দেখুন
+                  </button>
+                </div>
+                <div class="recent" id="recentList"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 data-i18n="stock_title">স্টক ও বেস্ট সেলার</h2>
+                    <span class="panel-sub" data-i18n="stock_sub"
+                      >কম স্টকের প্যাক লাল চিহ্নিত</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="link-btn"
+                    data-view="products"
+                    data-i18n="manage"
+                  >
+                    ম্যানেজ করুন
+                  </button>
+                </div>
+                <div class="stock-list" id="stockList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORDERS -->
+          <section id="view-orders" class="view hidden">
+            <div class="page-head">
+              <div>
+                <h1 data-i18n="orders_title">সব অর্ডার</h1>
+                <p id="ordersCount"></p>
+              </div>
+              <div class="head-actions">
+                <button type="button" class="btn" data-act="export-orders">
+                  <svg class="i"><use href="#i-download" /></svg
+                  ><span data-i18n="btn_export">CSV এক্সপোর্ট</span>
+                </button>
+                <button type="button" class="btn" data-act="import-wa">
+                  <svg class="i"><use href="#i-clip" /></svg
+                  ><span data-i18n="btn_import_wa">WhatsApp থেকে অর্ডার</span>
+                </button>
+                <button type="button" class="btn primary" data-act="new-order">
+                  <svg class="i"><use href="#i-plus" /></svg
+                  ><span data-i18n="btn_new_order">নতুন অর্ডার</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="toolbar">
+                <div class="chips" id="statusChips"></div>
+                <select
+                  class="inp"
+                  id="payFilter"
+                  style="width: auto"
+                  aria-label="Payment"
+                ></select>
+              </div>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_order">অর্ডার</th>
+                      <th data-i18n="th_customer">কাস্টমার</th>
+                      <th data-i18n="th_package">প্যাকেজ</th>
+                      <th data-i18n="th_payment">পেমেন্ট</th>
+                      <th data-i18n="th_total">মোট</th>
+                      <th data-i18n="th_status">স্ট্যাটাস</th>
+                      <th data-i18n="th_details">বিস্তারিত</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersBody"></tbody>
+                </table>
+              </div>
+              <div id="ordersEmpty"></div>
+            </div>
+          </section>
+
+          <!-- PRODUCTS -->
+          <section id="view-products" class="view hidden">
+            <div class="page-head">
+              <div>
+                <h1 data-i18n="products_title">প্রোডাক্ট ও স্টক</h1>
+                <p data-i18n="products_sub">
+                  দাম, স্টক ও ফ্রি ডেলিভারি এখান থেকেই বদলান। পরিবর্তন সাথে সাথে
+                  সংরক্ষিত হয়।
+                </p>
+              </div>
+              <div class="head-actions">
+                <button
+                  type="button"
+                  class="btn primary"
+                  data-act="add-product"
+                >
+                  <svg class="i"><use href="#i-plus" /></svg
+                  ><span data-i18n="btn_add_product">নতুন প্রোডাক্ট</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th data-i18n="th_product">প্রোডাক্ট</th>
+                      <th data-i18n="th_price">দাম (৳)</th>
+                      <th data-i18n="th_sold">বিক্রি</th>
+                      <th data-i18n="th_stock">স্টক</th>
+                      <th data-i18n="th_free">ফ্রি ডেলিভারি</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- CUSTOMERS -->
+          <section id="view-customers" class="view hidden">
+            <div class="page-head">
+              <div>
+                <h1 data-i18n="cust_title">কাস্টমার তালিকা</h1>
+                <p data-i18n="cust_sub">
+                  অর্ডার থেকে নিজে নিজে তৈরি হয়। কল বা WhatsApp এক ক্লিকে।
+                </p>
+              </div>
+              <div class="head-actions">
+                <button type="button" class="btn" data-act="export-customers">
+                  <svg class="i"><use href="#i-download" /></svg
+                  ><span data-i18n="btn_export">CSV এক্সপোর্ট</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_customer">কাস্টমার</th>
+                      <th data-i18n="th_address">ঠিকানা</th>
+                      <th data-i18n="th_orders">অর্ডার</th>
+                      <th data-i18n="th_spent">মোট খরচ</th>
+                      <th data-i18n="th_last">সর্বশেষ</th>
+                      <th data-i18n="th_contact">যোগাযোগ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersBody"></tbody>
+                </table>
+              </div>
+              <div id="customersEmpty"></div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section id="view-settings" class="view hidden">
+            <div class="page-head">
+              <div>
+                <h1 data-i18n="s_title">সেটিংস</h1>
+                <p data-i18n="s_sub">স্টোর, ডেলিভারি চার্জ ও ডেটা ব্যাকআপ</p>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 data-i18n="s_store_h">স্টোর ও ডেলিভারি</h2>
+                </div>
+                <form id="settingsForm" class="stack">
+                  <div class="field">
+                    <label for="s-store" data-i18n="s_store">স্টোরের নাম</label>
+                    <input id="s-store" type="text" required />
+                  </div>
+                  <div class="grid-2" style="margin: 0">
+                    <div class="field">
+                      <label for="s-adminbn" data-i18n="s_adminbn"
+                        >অ্যাডমিনের নাম (বাংলা)</label
+                      >
+                      <input id="s-adminbn" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="s-adminen" data-i18n="s_adminen"
+                        >অ্যাডমিনের নাম (English)</label
+                      >
+                      <input id="s-adminen" type="text" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="s-wa" data-i18n="s_wa"
+                      >WhatsApp / অর্ডার নম্বর</label
+                    >
+                    <input id="s-wa" type="tel" required />
+                  </div>
+                  <div class="grid-2" style="margin: 0">
+                    <div class="field">
+                      <label for="s-dhaka" data-i18n="s_dhaka"
+                        >ঢাকার ভেতরে ডেলিভারি চার্জ (৳)</label
+                      >
+                      <input id="s-dhaka" type="number" min="0" required />
+                    </div>
+                    <div class="field">
+                      <label for="s-out" data-i18n="s_out"
+                        >ঢাকার বাইরে ডেলিভারি চার্জ (৳)</label
+                      >
+                      <input id="s-out" type="number" min="0" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="s-low" data-i18n="s_low"
+                      >লো-স্টক সীমা (টি)</label
+                    >
+                    <input id="s-low" type="number" min="0" required />
+                    <span class="hint" data-i18n="s_low_hint"
+                      >স্টক এর সমান বা কম হলে লাল সতর্কতা দেখাবে।</span
+                    >
+                  </div>
+                  <div>
+                    <button
+                      type="submit"
+                      class="btn primary"
+                      data-i18n="s_save"
+                    >
+                      সেটিংস সংরক্ষণ করুন
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 data-i18n="s_data_h">ডেটা ও ব্যাকআপ</h2>
+                </div>
+                <p
+                  class="note-text"
+                  data-i18n="s_data_note"
+                  style="
+                    color: var(--muted);
+                    font-size: 0.9rem;
+                    margin-bottom: 16px;
+                  "
+                >
+                  এই প্যানেলের ডেটা শুধু এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজার
+                  ডেটা মুছলে হারিয়ে যাবে, তাই নিয়মিত ব্যাকআপ নিন।
+                </p>
+                <div class="stack">
+                  <button type="button" class="btn" data-act="export-backup">
+                    <svg class="i"><use href="#i-download" /></svg
+                    ><span data-i18n="s_export">ব্যাকআপ ডাউনলোড (JSON)</span>
+                  </button>
+                  <button type="button" class="btn" data-act="import-backup">
+                    <svg class="i"><use href="#i-upload" /></svg
+                    ><span data-i18n="s_import">ব্যাকআপ থেকে ফিরিয়ে আনুন</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn"
+                    data-act="load-demo"
+                    data-i18n="s_demo"
+                  >
+                    ডেমো ডেটা লোড করুন
+                  </button>
+                  <button type="button" class="btn danger" data-act="clear-all">
+                    <svg class="i"><use href="#i-trash" /></svg
+                    ><span data-i18n="s_clear"
+                      >সব ডেটা মুছে নতুন করে শুরু করুন</span
+                    >
+                  </button>
+                </div>
+                <input
+                  type="file"
+                  id="importFile"
+                  accept="application/json,.json"
+                  hidden
+                />
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- New order modal -->
+    <div
+      class="modal"
+      id="orderModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="orderModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="orderModalTitle" data-i18n="m_title">নতুন অর্ডার</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-act="close-modal"
+            aria-label="Close"
+          >
+            <svg class="i"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <form id="orderForm">
+          <div class="paste-box" id="pasteBox">
+            <strong data-i18n="m_paste_h"
+              >WhatsApp-এর অর্ডার মেসেজ পেস্ট করুন (ঐচ্ছিক)</strong
+            >
+            <textarea
+              id="o-paste"
+              data-i18n-ph="m_paste_ph"
+              placeholder="ওয়েবসাইট থেকে আসা মেসেজটি এখানে পেস্ট করুন"
+            ></textarea>
+            <button type="button" class="btn sm" id="parseBtn">
+              <svg class="i"><use href="#i-clip" /></svg
+              ><span data-i18n="m_paste_btn">মেসেজ থেকে ফর্ম ভরুন</span>
+            </button>
+            <span class="hint" id="parseMsg" aria-live="polite"></span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="o-name" data-i18n="l_name">কাস্টমারের নাম *</label
+              ><input id="o-name" type="text" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="o-phone" data-i18n="l_phone">মোবাইল নম্বর *</label
+              ><input
+                id="o-phone"
+                type="tel"
+                required
+                placeholder="01XXXXXXXXX"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="o-pack" data-i18n="l_pack">প্যাকেজ *</label
+              ><select id="o-pack"></select>
+            </div>
+            <div class="field">
+              <label for="o-qty" data-i18n="l_qty">পরিমাণ *</label
+              ><input
+                id="o-qty"
+                type="number"
+                min="1"
+                max="50"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="o-area" data-i18n="l_area">ডেলিভারি এলাকা *</label
+              ><select id="o-area"></select>
+            </div>
+            <div class="field">
+              <label for="o-pay" data-i18n="l_pay">পেমেন্ট মাধ্যম *</label>
+              <select id="o-pay">
+                <option value="COD"></option>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 14px">
+            <label for="o-addr" data-i18n="l_addr">ডেলিভারি ঠিকানা *</label
+            ><textarea id="o-addr" rows="2" required></textarea>
+          </div>
+          <div class="grid-2" id="o-digital" hidden>
+            <div class="field">
+              <label for="o-sender" data-i18n="l_sender"
+                >যে নম্বর থেকে টাকা এসেছে</label
+              ><input id="o-sender" type="tel" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="field">
+              <label for="o-trx" data-i18n="l_trx">TrxID</label
+              ><input id="o-trx" type="text" autocomplete="off" />
+            </div>
+          </div>
+          <div class="total-bar">
+            <div>
+              <span data-i18n="m_total">মোট বিল</span
+              ><small
+                class="warn-text"
+                id="o-warn"
+                style="display: block"
+              ></small>
+            </div>
+            <strong id="o-total">৳০</strong>
+          </div>
+          <div class="modal-foot">
+            <button
+              type="button"
+              class="btn"
+              data-act="close-modal"
+              data-i18n="btn_cancel"
+            >
+              বাতিল
+            </button>
+            <button
+              type="submit"
+              class="btn primary"
+              data-i18n="btn_save_order"
+            >
+              অর্ডার যোগ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Product modal -->
+    <div
+      class="modal"
+      id="productModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="productModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="productModalTitle" data-i18n="pm_title">নতুন প্রোডাক্ট</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-act="close-modal"
+            aria-label="Close"
+          >
+            <svg class="i"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <form id="productForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="p-bn" data-i18n="l_pname_bn">নাম (বাংলা) *</label
+              ><input id="p-bn" type="text" required />
+            </div>
+            <div class="field">
+              <label for="p-en" data-i18n="l_pname_en">নাম (English) *</label
+              ><input id="p-en" type="text" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p-price" data-i18n="l_price">দাম (৳) *</label
+              ><input id="p-price" type="number" min="0" required />
+            </div>
+            <div class="field">
+              <label for="p-stock" data-i18n="l_stock">বর্তমান স্টক *</label
+              ><input id="p-stock" type="number" min="0" value="20" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p-max" data-i18n="l_max"
+                >সর্বোচ্চ স্টক ধারণক্ষমতা *</label
+              ><input id="p-max" type="number" min="1" value="40" required />
+            </div>
+            <div class="field">
+              <label data-i18n="l_free">ফ্রি ডেলিভারি</label
+              ><label class="switch" style="margin-top: 8px"
+                ><input id="p-free" type="checkbox" /><i></i
+              ></label>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button
+              type="button"
+              class="btn"
+              data-act="close-modal"
+              data-i18n="btn_cancel"
+            >
+              বাতিল
+            </button>
+            <button type="submit" class="btn primary" data-i18n="btn_save">
+              সংরক্ষণ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order drawer -->
+    <div
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Order details"
+    >
+      <div class="drawer-panel" id="drawerPanel"></div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
